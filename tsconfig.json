@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.base.json",
+  "include": ["apps/api/src", "apps/worker/src", "apps/runner/src", "packages/*/src", "tests", "infrastructure/scripts/*.ts", "vitest.config.ts"],
+  "exclude": ["node_modules", "tests/e2e/.out"]
+}

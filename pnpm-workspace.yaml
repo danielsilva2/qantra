@@ -1,0 +1,15 @@
+packages:
+  - apps/*
+  - packages/*
+onlyBuiltDependencies:
+  - esbuild
+ignoredBuiltDependencies:
+  - "@prisma/engines"
+  - prisma
+  - msgpackr-extract
+# Production bundles in dist/ resolve third-party packages from the root node_modules.
+shamefullyHoist: true
+# Transitive packages with published fixes. None is loaded at runtime by QANTRA.
+overrides:
+  mysql2: ">=3.25.0"
+  effect: ">=3.22.1 <4"

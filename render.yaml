@@ -1,0 +1,29 @@
+# Qantra free-tier deploy: ONE Render free web service (API + web + worker).
+# Postgres: Neon free (no expiry). Redis: Upstash free.
+# Only DATABASE_URL and REDIS_URL must be pasted in the Render dashboard;
+# app secrets are derived stably at boot (see infrastructure/docker/start-free.sh).
+services:
+  - type: web
+    name: qantra-app
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./infrastructure/docker/Dockerfile
+    dockerContext: .
+    dockerCommand: sh ./start-free.sh
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: APP_URL
+        value: https://qantra-app.onrender.com
+      - key: API_URL
+        value: https://qantra-app.onrender.com
+      - key: TRUST_PROXY
+        value: "1"
+      - key: REQUIRE_EMAIL_VERIFICATION
+        value: "false"
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
