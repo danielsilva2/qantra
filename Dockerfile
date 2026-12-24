@@ -1,0 +1,19 @@
+FROM node:22-bookworm-slim AS build
+RUN corepack enable && apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY qantra.zip ./
+RUN unzip -q qantra.zip && rm qantra.zip
+RUN pnpm install --frozen-lockfile && pnpm db:generate && pnpm build
+FROM node:22-bookworm-slim AS app
+ENV NODE_ENV=production WEB_DIST=/app/web STORAGE_DIR=/tmp/evidence MIGRATIONS_DIR=/app/migrations
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/dist/api.js /app/dist/worker.js /app/dist/set-plan.js ./dist/
+COPY --from=build /app/apps/web/dist ./web
+COPY --from=build /app/packages/db/prisma/migrations ./migrations
+COPY --from=build /app/packages/db/scripts/migrate.mjs ./dist/migrate.mjs
+COPY --from=build /app/package.json ./
+COPY --from=build /app/infrastructure/docker/start-free.sh ./start-free.sh
+USER node
+EXPOSE 4000
+CMD ["sh","./start-free.sh"]
