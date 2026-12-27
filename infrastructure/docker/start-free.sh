@@ -1,8 +1,5 @@
 #!/bin/sh
 # Single free-tier service: migrations, worker in background, API+web in foreground.
-# Secrets: if ENCRYPTION_KEY/FILE_SIGNING_KEY/CLOUD_RUNNER_TOKEN are unset, derive
-# stable values from DATABASE_URL (already a provider-held secret) so restarts keep
-# decrypting. Set explicit values in the provider to rotate independently.
 set -e
 export API_PORT="${PORT:-4000}"
 export STORAGE_DIR="${STORAGE_DIR:-/tmp/evidence}"
@@ -13,4 +10,4 @@ derive() { node -e "const{createHash}=require('crypto');process.stdout.write(cre
 [ -z "$CLOUD_RUNNER_TOKEN" ] && CLOUD_RUNNER_TOKEN=$(derive qantra-runner hex) && export CLOUD_RUNNER_TOKEN
 NODE_OPTIONS=--max-old-space-size=64 node dist/migrate.mjs
 NODE_OPTIONS="--max-old-space-size=64 --max-semi-space-size=4" node dist/worker.js &
-exec env NODE_OPTIONS="--max-old-space-size=64 --max-semi-space-size=4" node dist/api.js
+exec env NODE_OPTIONS="--max-old-space-size=112 --max-semi-space-size=4" node dist/api.js
