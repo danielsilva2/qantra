@@ -9,5 +9,5 @@ derive() { node -e "const{createHash}=require('crypto');process.stdout.write(cre
 [ -z "$FILE_SIGNING_KEY" ] && FILE_SIGNING_KEY=$(derive qantra-sign base64) && export FILE_SIGNING_KEY
 [ -z "$CLOUD_RUNNER_TOKEN" ] && CLOUD_RUNNER_TOKEN=$(derive qantra-runner hex) && export CLOUD_RUNNER_TOKEN
 NODE_OPTIONS=--max-old-space-size=64 node dist/migrate.mjs
-NODE_OPTIONS="--max-old-space-size=64 --max-semi-space-size=4" node dist/worker.js &
-exec env NODE_OPTIONS="--max-old-space-size=112 --max-semi-space-size=4" node dist/api.js
+NODE_OPTIONS="--max-old-space-size=96 --max-semi-space-size=4" node dist/worker.js &
+exec env NODE_OPTIONS="--max-old-space-size=96 --max-semi-space-size=4" node dist/api.js
