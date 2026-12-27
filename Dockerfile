@@ -15,7 +15,7 @@ COPY --from=build /app/packages/db/prisma/migrations ./migrations
 COPY --from=build /app/packages/db/scripts/migrate.mjs ./dist/migrate.mjs
 COPY --from=build /app/package.json ./
 COPY --from=build /app/infrastructure/docker/start-free.sh ./start-free.sh
-RUN ./node_modules/.bin/playwright install --with-deps --only-shell chromium && rm -rf /var/lib/apt/lists/* && chmod -R a+rX /ms-playwright
+RUN ./node_modules/.bin/playwright install --with-deps chromium && rm -rf /var/lib/apt/lists/* && chmod -R a+rX /ms-playwright
 USER node
 EXPOSE 4000
 CMD ["sh","./start-free.sh"]
