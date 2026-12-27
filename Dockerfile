@@ -1,8 +1,8 @@
 FROM node:22-bookworm-slim AS build
 RUN corepack enable && apt-get update && apt-get install -y --no-install-recommends unzip && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
-COPY qantra.zip ./
-RUN unzip -q qantra.zip && rm qantra.zip
+COPY qantra-deploy.zip ./
+RUN unzip -q qantra-deploy.zip && rm qantra-deploy.zip
 RUN pnpm install --frozen-lockfile && pnpm db:generate && pnpm build
 FROM node:22-bookworm-slim AS app
 ENV NODE_ENV=production WEB_DIST=/app/web STORAGE_DIR=/tmp/evidence MIGRATIONS_DIR=/app/migrations
