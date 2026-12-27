@@ -1,5 +1,5 @@
 #!/bin/sh
-# Single free-tier service: migrations, worker in background, API+web in foreground.
+# Single free-tier service v2: migrations (timeout anti-lock), worker, API+web.
 set -e
 export API_PORT="${PORT:-4000}"
 export STORAGE_DIR="${STORAGE_DIR:-/tmp/evidence}"
@@ -8,6 +8,6 @@ derive() { node -e "const{createHash}=require('crypto');process.stdout.write(cre
 [ -z "$ENCRYPTION_KEY" ] && ENCRYPTION_KEY=$(derive qantra-enc base64) && export ENCRYPTION_KEY
 [ -z "$FILE_SIGNING_KEY" ] && FILE_SIGNING_KEY=$(derive qantra-sign base64) && export FILE_SIGNING_KEY
 [ -z "$CLOUD_RUNNER_TOKEN" ] && CLOUD_RUNNER_TOKEN=$(derive qantra-runner hex) && export CLOUD_RUNNER_TOKEN
-NODE_OPTIONS=--max-old-space-size=64 node dist/migrate.mjs
+timeout 15 env NODE_OPTIONS=--max-old-space-size=64 node dist/migrate.mjs || echo "migrate timeout/skip (lock da instancia anterior)"
 NODE_OPTIONS="--max-old-space-size=96 --max-semi-space-size=4" node dist/worker.js &
 exec env NODE_OPTIONS="--max-old-space-size=96 --max-semi-space-size=4" node dist/api.js
