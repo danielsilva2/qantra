@@ -8,7 +8,7 @@ FROM node:22-bookworm-slim AS app
 ENV NODE_ENV=production WEB_DIST=/app/web STORAGE_DIR=/tmp/evidence MIGRATIONS_DIR=/app/migrations
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
-COPY --from=build /app/dist/api.js /app/dist/worker.js /app/dist/set-plan.js ./dist/
+COPY --from=build /app/dist ./dist
 COPY --from=build /app/apps/web/dist ./web
 COPY --from=build /app/packages/db/prisma/migrations ./migrations
 COPY --from=build /app/packages/db/scripts/migrate.mjs ./dist/migrate.mjs
