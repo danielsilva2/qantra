@@ -9,6 +9,7 @@ ENV NODE_ENV=production WEB_DIST=/app/web STORAGE_DIR=/tmp/evidence MIGRATIONS_D
 WORKDIR /app
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
+COPY --from=build /app/dist/runner/runner.js ./dist/runner.js
 COPY --from=build /app/apps/web/dist ./web
 COPY --from=build /app/packages/db/prisma/migrations ./migrations
 COPY --from=build /app/packages/db/scripts/migrate.mjs ./dist/migrate.mjs
